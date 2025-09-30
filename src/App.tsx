@@ -15,6 +15,12 @@ import RequestsPage from "./pages/RequestsPage";
 import AdminDashboard from "./pages/AdminDashboard";
 import ProviderDashboard from "./pages/ProviderDashboard";
 import PaymentHistory from "./pages/PaymentHistory";
+import DirectorDashboard from "./pages/DirectorDashboard";
+import SalesRepDashboard from "./pages/SalesRepDashboard";
+import ManagerDashboard from "./pages/ManagerDashboard";
+import DispatcherDashboard from "./pages/DispatcherDashboard";
+import WarehouseSelection from "./pages/WarehouseSelection";
+import IntegrationSettings from "./pages/IntegrationSettings";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -31,6 +37,8 @@ const App = () => (
           <Route path="/signup" element={<Signup />} />
           <Route path="/plans" element={<Plans />} />
           <Route path="/b2b" element={<B2BMarketplace />} />
+          <Route path="/warehouse-selection" element={<WarehouseSelection />} />
+          <Route path="/integrations" element={<IntegrationSettings />} />
           
           {/* Dashboard Routes with Sidebar Layout */}
           <Route path="/dashboard" element={<DashboardLayout />}>
@@ -49,6 +57,12 @@ const App = () => (
           <Route path="/provider" element={<DashboardLayout />}>
             <Route path="dashboard" element={<ProviderDashboard />} />
           </Route>
+          
+          {/* Role-specific Dashboards */}
+          <Route path="/director" element={<DirectorDashboard />} />
+          <Route path="/sales-rep" element={<SalesRepDashboard />} />
+          <Route path="/manager" element={<ManagerDashboard />} />
+          <Route path="/dispatcher" element={<DispatcherDashboard />} />
           
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />

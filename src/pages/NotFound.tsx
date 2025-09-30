@@ -1,21 +1,33 @@
-import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
+import { Home, ArrowLeft } from "lucide-react";
 
 const NotFound = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
-  }, [location.pathname]);
-
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-100">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">404</h1>
-        <p className="mb-4 text-xl text-gray-600">Oops! Page not found</p>
-        <a href="/" className="text-blue-500 underline hover:text-blue-700">
-          Return to Home
-        </a>
+    <div className="min-h-screen bg-gradient-to-br from-background via-muted/20 to-primary/5 flex items-center justify-center px-4">
+      <div className="text-center space-y-6 max-w-2xl">
+        <div className="space-y-2">
+          <h1 className="text-9xl font-bold bg-gradient-to-r from-primary to-primary-glow bg-clip-text text-transparent">
+            404
+          </h1>
+          <h2 className="text-3xl font-bold">Page Not Found</h2>
+          <p className="text-xl text-muted-foreground">
+            Oops! The page you're looking for doesn't exist or has been moved.
+          </p>
+        </div>
+
+        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <Link to="/">
+            <Button size="lg" className="bg-gradient-to-r from-primary to-primary-glow hover:from-primary-dark hover:to-primary shadow-elegant font-semibold">
+              <Home className="mr-2 h-5 w-5" />
+              Go to Homepage
+            </Button>
+          </Link>
+          <Button size="lg" variant="outline" onClick={() => window.history.back()}>
+            <ArrowLeft className="mr-2 h-5 w-5" />
+            Go Back
+          </Button>
+        </div>
       </div>
     </div>
   );
